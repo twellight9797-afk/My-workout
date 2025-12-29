@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tracker</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 25px; border-radius: 15px; width: 100%; max-width: 400px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #1a73e8; }
+        .item { display: flex; align-items: center; background: #f8f9fa; margin: 10px 0; padding: 15px; border-radius: 10px; }
+        input[type="checkbox"] { width: 20px; height: 20px; margin-right: 15px; }
+        input:checked + label { text-decoration: line-through; color: gray; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>✅ နေ့စဉ်မှတ်တမ်း</h2>
+        <div id="tasks"></div>
+    </div>
+    <script>
+        const list = ["မနက် လေ့ကျင့်ခန်းလုပ်ရန်", "ရေ ၃ လီတာသောက်ရန်", "စာဖတ်ရန်", "ည ၁၀ နာရီအိပ်ရန်"];
+        const div = document.getElementById('tasks');
+        list.forEach((t, i) => {
+            const status = localStorage.getItem('t'+i) === 'true';
+            div.innerHTML += `<div class="item"><input type="checkbox" id="t${i}" ${status?'checked':''} onchange="save(${i})"><label for="t${i}">${t}</label></div>`;
+        });
+        function save(i) { localStorage.setItem('t'+i, document.getElementById('t'+i).checked); }
+    </script>
+</body>
+</html>
